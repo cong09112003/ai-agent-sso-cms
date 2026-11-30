@@ -522,5 +522,7 @@
     "source.src.modules.manager.managerForm.newPass": "New Password",
     "source.src.modules.manager.managerForm.phone": "Phone Number",
     "sync-all": "Synchronize all",
-    "utils.apiError.generic": "An error occurred, please try again"
+    "utils.apiError.generic": "An error occurred, please try again",
+    "library.country.CountrySelectField.required": "Required",
+    "modules.company.index.searchNation": "Country"
 }

@@ -6,6 +6,7 @@ import useSsoFileUrl from '@hooks/useSsoFileUrl';
 import useTranslate from '@hooks/useTranslate';
 import { BaseForm, CropImageField, SelectField, TextField } from '@components/cms';
 import RichTextField from '@components/common/form/RichTextField';
+import { CountrySelectField } from '@library/country';
 import { showApiError } from '@utils/apiError';
 import { Card, Col, Row } from 'antd';
 import React, { useEffect, useState } from 'react';
@@ -125,11 +126,7 @@ const CompanyForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormVa
                         />
                     </Col>
                     <Col span={12}>
-                        <TextField
-                            name="nation"
-                            label={<FormattedMessage defaultMessage="Quốc gia" />}
-                            fieldProps={{ maxLength: 100 }}
-                        />
+                        <CountrySelectField name="nation" label={<FormattedMessage defaultMessage="Quốc gia" />} />
                     </Col>
                     <Col span={24}>
                         <TextField
