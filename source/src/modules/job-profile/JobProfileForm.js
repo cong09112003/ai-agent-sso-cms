@@ -4,7 +4,8 @@ import { statusOptions } from '@constants/masterData';
 import useBasicForm from '@hooks/useBasicForm';
 import useFetch from '@hooks/useFetch';
 import useTranslate from '@hooks/useTranslate';
-import { BaseForm, BooleanField, DatePickerField, NumericField, SelectField, TextField } from '@components/cms';
+import { BaseForm, BooleanField, DatePickerField, SelectField, TextField } from '@components/cms';
+import MaskedNumberField from '@components/common/form/MaskedNumberField';
 import RichTextField from '@components/common/form/RichTextField';
 import { Card, Col, Row } from 'antd';
 import dayjs from 'dayjs';
@@ -99,13 +100,11 @@ const JobProfileForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFor
                         />
                     </Col>
                     <Col span={12}>
-                        <NumericField
+                        <MaskedNumberField
                             name="grossSalary"
                             label={<FormattedMessage defaultMessage="Lương gộp (VND)" />}
                             min={0}
                             precision={0}
-                            formatter={(value) => (value ? `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : value)}
-                            parser={(value) => (value ? value.replace(/,/g, '') : value)}
                         />
                     </Col>
                     <Col span={12}>

@@ -276,6 +276,7 @@
     "GET /v1/company/auto-complete": {
       "params": {
         "query:name": "string",
+        "query:nation": "string",
         "query:offset": "integer:int64",
         "query:pageNumber": "integer:int32",
         "query:pageSize": "integer:int32",
@@ -296,6 +297,7 @@
     "GET /v1/company/list": {
       "params": {
         "query:name": "string",
+        "query:nation": "string",
         "query:offset": "integer:int64",
         "query:pageNumber": "integer:int32",
         "query:pageSize": "integer:int32",

@@ -7,18 +7,21 @@ import useListBase from '@hooks/useListBase';
 import useTranslate from '@hooks/useTranslate';
 import { BaseTable, ListPage, PageWrapper } from '@components/cms';
 import SsoAvatar from '@components/common/SsoAvatar';
+import { CountryLabel, getCountryOptions } from '@library/country';
 import { orderNumber } from '@utils';
 import React from 'react';
-import { defineMessages, FormattedMessage } from 'react-intl';
+import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
 const messageIntl = defineMessages({
     objectName: 'Doanh nghiệp',
     searchName: 'Tên doanh nghiệp',
     searchStatus: 'Tình trạng',
+    searchNation: 'Quốc gia',
 });
 
 function CompanyListPage() {
     const translate = useTranslate();
+    const { locale } = useIntl();
     const statusValues = translate.formatKeys(statusOptions, ['label']);
     const { data, mixinFuncs, queryFilter, loading, pagination, changePagination } = useListBase({
         apiConfig: apiConfig.company,
@@ -63,7 +66,8 @@ function CompanyListPage() {
             title: <FormattedMessage defaultMessage="Quốc gia" />,
             dataIndex: 'nation',
             key: 'nation',
-            width: 160,
+            width: 200,
+            render: (nation) => <CountryLabel code={nation} />,
         },
         {
             title: <FormattedMessage defaultMessage="Hiệu quả hoạt động" />,
@@ -85,6 +89,13 @@ function CompanyListPage() {
         {
             key: 'name',
             placeholder: translate.formatMessage(messageIntl.searchName),
+        },
+        {
+            key: 'nation',
+            submitOnChanged: true,
+            placeholder: translate.formatMessage(messageIntl.searchNation),
+            type: FieldTypes.SELECT,
+            options: getCountryOptions(locale),
         },
         {
             key: 'status',

@@ -486,5 +486,7 @@
     "source.src.modules.manager.managerForm.newPass": "Mật khẩu mới",
     "source.src.modules.manager.managerForm.phone": "Số điện thoại",
     "sync-all": "Đồng bộ tất cả",
-    "utils.apiError.generic": "Đã có lỗi xảy ra, vui lòng thử lại"
+    "utils.apiError.generic": "Đã có lỗi xảy ra, vui lòng thử lại",
+    "library.country.CountrySelectField.required": "Bắt buộc",
+    "modules.company.index.searchNation": "Quốc gia"
 }

@@ -7,6 +7,7 @@ import useFetch from '@hooks/useFetch';
 import useListBase from '@hooks/useListBase';
 import useTranslate from '@hooks/useTranslate';
 import { BaseTable, ListPage, PageWrapper } from '@components/cms';
+import { MaskedValue } from '@components/common/form/MaskedNumberField';
 import SsoAvatar from '@components/common/SsoAvatar';
 import { orderNumber } from '@utils';
 import { Space, Tag } from 'antd';
@@ -27,8 +28,6 @@ const messageIntl = defineMessages({
     permanent: 'Chính thức',
     notPermanent: 'Không chính thức',
 });
-
-const currencyFormatter = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
 
 function JobProfileListPage() {
     const translate = useTranslate();
@@ -87,8 +86,7 @@ function JobProfileListPage() {
             key: 'grossSalary',
             align: 'right',
             width: 160,
-            render: (grossSalary) =>
-                grossSalary !== null && grossSalary !== undefined ? currencyFormatter.format(grossSalary) : null,
+            render: (grossSalary) => <MaskedValue value={grossSalary} />,
         },
         {
             title: <FormattedMessage defaultMessage="Ngày vào làm" />,
