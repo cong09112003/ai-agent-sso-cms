@@ -36,6 +36,12 @@
       },
       "response": "ApiMessageDtoOfstring"
     },
+    "DELETE /v1/job-profile/delete/{id}": {
+      "params": {
+        "path:id": "integer:int64 (required)"
+      },
+      "response": "ApiMessageDtoOfstring"
+    },
     "DELETE /v1/permission-group/delete/{id}": {
       "params": {
         "path:id": "integer:int64 (required)"
@@ -43,6 +49,18 @@
       "response": "ApiMessageDtoOfobject"
     },
     "DELETE /v1/permission/delete/{id}": {
+      "params": {
+        "path:id": "integer:int64 (required)"
+      },
+      "response": "ApiMessageDtoOfstring"
+    },
+    "DELETE /v1/project-document/delete/{id}": {
+      "params": {
+        "path:id": "integer:int64 (required)"
+      },
+      "response": "ApiMessageDtoOfstring"
+    },
+    "DELETE /v1/project-member/delete/{id}": {
       "params": {
         "path:id": "integer:int64 (required)"
       },
@@ -297,6 +315,48 @@
       },
       "response": "Resource"
     },
+    "GET /v1/job-profile/auto-complete": {
+      "params": {
+        "query:accountId": "integer:int64",
+        "query:companyId": "integer:int64",
+        "query:isPermanent": "boolean",
+        "query:jobTitle": "string",
+        "query:keyword": "string",
+        "query:offset": "integer:int64",
+        "query:pageNumber": "integer:int32",
+        "query:pageSize": "integer:int32",
+        "query:paged": "boolean",
+        "query:sort.sorted": "boolean",
+        "query:sort.unsorted": "boolean",
+        "query:status": "integer:int32",
+        "query:unpaged": "boolean"
+      },
+      "response": "ApiMessageDtoOfResponseListDtoOfListOfJobProfileAutoCompleteDto"
+    },
+    "GET /v1/job-profile/get/{id}": {
+      "params": {
+        "path:id": "integer:int64 (required)"
+      },
+      "response": "ApiMessageDtoOfJobProfileDto"
+    },
+    "GET /v1/job-profile/list": {
+      "params": {
+        "query:accountId": "integer:int64",
+        "query:companyId": "integer:int64",
+        "query:isPermanent": "boolean",
+        "query:jobTitle": "string",
+        "query:keyword": "string",
+        "query:offset": "integer:int64",
+        "query:pageNumber": "integer:int32",
+        "query:pageSize": "integer:int32",
+        "query:paged": "boolean",
+        "query:sort.sorted": "boolean",
+        "query:sort.unsorted": "boolean",
+        "query:status": "integer:int32",
+        "query:unpaged": "boolean"
+      },
+      "response": "ApiMessageDtoOfResponseListDtoOfListOfJobProfileDto"
+    },
     "GET /v1/notification/get/{id}": {
       "params": {
         "path:id": "integer:int64 (required)"
@@ -397,6 +457,52 @@
         "query:secretIdApp": "string (required)"
       },
       "response": "ApiMessageDtoOfListOfPermissionDto"
+    },
+    "GET /v1/project-document/get/{id}": {
+      "params": {
+        "path:id": "integer:int64 (required)"
+      },
+      "response": "ApiMessageDtoOfProjectDocumentDto"
+    },
+    "GET /v1/project-document/list": {
+      "params": {
+        "query:name": "string",
+        "query:offset": "integer:int64",
+        "query:pageNumber": "integer:int32",
+        "query:pageSize": "integer:int32",
+        "query:paged": "boolean",
+        "query:projectId": "integer:int64",
+        "query:sort.sorted": "boolean",
+        "query:sort.unsorted": "boolean",
+        "query:status": "integer:int32",
+        "query:unpaged": "boolean",
+        "query:uploadAccountId": "integer:int64"
+      },
+      "response": "ApiMessageDtoOfResponseListDtoOfListOfProjectDocumentDto"
+    },
+    "GET /v1/project-member/get/{id}": {
+      "params": {
+        "path:id": "integer:int64 (required)"
+      },
+      "response": "ApiMessageDtoOfProjectMemberDto"
+    },
+    "GET /v1/project-member/list": {
+      "params": {
+        "query:accountId": "integer:int64",
+        "query:companyId": "integer:int64",
+        "query:isManager": "boolean",
+        "query:jobProfileId": "integer:int64",
+        "query:offset": "integer:int64",
+        "query:pageNumber": "integer:int32",
+        "query:pageSize": "integer:int32",
+        "query:paged": "boolean",
+        "query:projectId": "integer:int64",
+        "query:sort.sorted": "boolean",
+        "query:sort.unsorted": "boolean",
+        "query:status": "integer:int32",
+        "query:unpaged": "boolean"
+      },
+      "response": "ApiMessageDtoOfResponseListDtoOfListOfProjectMemberDto"
     },
     "GET /v1/project/auto-complete": {
       "params": {
@@ -653,6 +759,12 @@
       },
       "response": "ApiMessageDtoOfUploadFileDto"
     },
+    "POST /v1/job-profile/create": {
+      "params": {
+        "body:form": "CreateJobProfileForm (required)"
+      },
+      "response": "ApiMessageDtoOfstring"
+    },
     "POST /v1/notification/push": {
       "params": {
         "body:form": "PushNotificationForm (required)"
@@ -675,6 +787,18 @@
       "params": {
         "formData:file": "file (required)",
         "formData:newAppId": "string (required)"
+      },
+      "response": "ApiMessageDtoOfstring"
+    },
+    "POST /v1/project-document/create": {
+      "params": {
+        "body:form": "CreateProjectDocumentForm (required)"
+      },
+      "response": "ApiMessageDtoOfstring"
+    },
+    "POST /v1/project-member/create": {
+      "params": {
+        "body:form": "CreateProjectMemberForm (required)"
       },
       "response": "ApiMessageDtoOfstring"
     },
@@ -796,6 +920,12 @@
       },
       "response": "ApiMessageDtoOfstring"
     },
+    "PUT /v1/job-profile/update": {
+      "params": {
+        "body:form": "UpdateJobProfileForm (required)"
+      },
+      "response": "ApiMessageDtoOfstring"
+    },
     "PUT /v1/permission-group/update": {
       "params": {
         "body:updateForm": "UpdatePermissionGroupForm (required)"
@@ -811,6 +941,18 @@
     "PUT /v1/permission/update": {
       "params": {
         "body:updatePermissionForm": "UpdatePermissionForm (required)"
+      },
+      "response": "ApiMessageDtoOfstring"
+    },
+    "PUT /v1/project-document/update": {
+      "params": {
+        "body:form": "UpdateProjectDocumentForm (required)"
+      },
+      "response": "ApiMessageDtoOfstring"
+    },
+    "PUT /v1/project-member/update": {
+      "params": {
+        "body:form": "UpdateProjectMemberForm (required)"
       },
       "response": "ApiMessageDtoOfstring"
     },
@@ -970,6 +1112,14 @@
       "result": "boolean",
       "urlBase": "string"
     },
+    "ApiMessageDtoOfJobProfileDto": {
+      "code": "string",
+      "data": "JobProfileDto",
+      "firebaseUrl": "string",
+      "message": "string",
+      "result": "boolean",
+      "urlBase": "string"
+    },
     "ApiMessageDtoOfListOfMobileAppDto": {
       "code": "string",
       "data": "MobileAppDto[]",
@@ -1010,9 +1160,25 @@
       "result": "boolean",
       "urlBase": "string"
     },
+    "ApiMessageDtoOfProjectDocumentDto": {
+      "code": "string",
+      "data": "ProjectDocumentDto",
+      "firebaseUrl": "string",
+      "message": "string",
+      "result": "boolean",
+      "urlBase": "string"
+    },
     "ApiMessageDtoOfProjectDto": {
       "code": "string",
       "data": "ProjectDto",
+      "firebaseUrl": "string",
+      "message": "string",
+      "result": "boolean",
+      "urlBase": "string"
+    },
+    "ApiMessageDtoOfProjectMemberDto": {
+      "code": "string",
+      "data": "ProjectMemberDto",
       "firebaseUrl": "string",
       "message": "string",
       "result": "boolean",
@@ -1074,6 +1240,22 @@
       "result": "boolean",
       "urlBase": "string"
     },
+    "ApiMessageDtoOfResponseListDtoOfListOfJobProfileAutoCompleteDto": {
+      "code": "string",
+      "data": "ResponseListDtoOfListOfJobProfileAutoCompleteDto",
+      "firebaseUrl": "string",
+      "message": "string",
+      "result": "boolean",
+      "urlBase": "string"
+    },
+    "ApiMessageDtoOfResponseListDtoOfListOfJobProfileDto": {
+      "code": "string",
+      "data": "ResponseListDtoOfListOfJobProfileDto",
+      "firebaseUrl": "string",
+      "message": "string",
+      "result": "boolean",
+      "urlBase": "string"
+    },
     "ApiMessageDtoOfResponseListDtoOfListOfNotificationDto": {
       "code": "string",
       "data": "ResponseListDtoOfListOfNotificationDto",
@@ -1098,9 +1280,25 @@
       "result": "boolean",
       "urlBase": "string"
     },
+    "ApiMessageDtoOfResponseListDtoOfListOfProjectDocumentDto": {
+      "code": "string",
+      "data": "ResponseListDtoOfListOfProjectDocumentDto",
+      "firebaseUrl": "string",
+      "message": "string",
+      "result": "boolean",
+      "urlBase": "string"
+    },
     "ApiMessageDtoOfResponseListDtoOfListOfProjectDto": {
       "code": "string",
       "data": "ResponseListDtoOfListOfProjectDto",
+      "firebaseUrl": "string",
+      "message": "string",
+      "result": "boolean",
+      "urlBase": "string"
+    },
+    "ApiMessageDtoOfResponseListDtoOfListOfProjectMemberDto": {
+      "code": "string",
+      "data": "ResponseListDtoOfListOfProjectMemberDto",
       "firebaseUrl": "string",
       "message": "string",
       "result": "boolean",
@@ -1407,6 +1605,15 @@
       "nation": "string",
       "performanceUrl": "string"
     },
+    "CreateJobProfileForm": {
+      "accountId": "integer:int64 (required)",
+      "companyId": "integer:int64 (required)",
+      "grossSalary": "number",
+      "isPermanent": "boolean (required)",
+      "jobDescription": "string",
+      "jobTitle": "string (required)",
+      "joinAt": "string:date-time"
+    },
     "CreatePermissionForm": {
       "action": "string (required)",
       "appId": "integer:int64 (required)",
@@ -1421,6 +1628,12 @@
       "appId": "integer:int64 (required)",
       "name": "string (required)"
     },
+    "CreateProjectDocumentForm": {
+      "description": "string",
+      "filePath": "string (required)",
+      "name": "string (required)",
+      "projectId": "integer:int64 (required)"
+    },
     "CreateProjectForm": {
       "avatarPath": "string",
       "bannerPath": "string",
@@ -1431,6 +1644,11 @@
       "name": "string (required)",
       "numberOfMembers": "integer:int32",
       "startAt": "string:date-time"
+    },
+    "CreateProjectMemberForm": {
+      "isManager": "boolean (required)",
+      "jobProfileId": "integer:int64 (required)",
+      "projectId": "integer:int64 (required)"
     },
     "CreateRoleForm": {
       "appId": "integer:int64 (required)",
@@ -1504,6 +1722,35 @@
       "userKind": "integer:int32 (required)"
     },
     "InputStream": {},
+    "JobProfileAccountBriefDto": {
+      "fullName": "string",
+      "id": "integer:int64",
+      "username": "string"
+    },
+    "JobProfileAccountDto": {
+      "avatarPath": "string",
+      "email": "string",
+      "fullName": "string",
+      "id": "integer:int64",
+      "username": "string"
+    },
+    "JobProfileAutoCompleteDto": {
+      "account": "JobProfileAccountBriefDto",
+      "company": "CompanyAutoCompleteDto",
+      "id": "integer:int64",
+      "jobTitle": "string"
+    },
+    "JobProfileDto": {
+      "account": "JobProfileAccountDto",
+      "company": "CompanyAutoCompleteDto",
+      "grossSalary": "number",
+      "id": "integer:int64",
+      "isPermanent": "boolean",
+      "jobDescription": "string",
+      "jobTitle": "string",
+      "joinAt": "string:date-time",
+      "status": "integer:int32"
+    },
     "MobileAppDto": {
       "app": "AppDto",
       "userKinds": "UserKindDto[]"
@@ -1593,6 +1840,26 @@
       "id": "integer:int64",
       "name": "string"
     },
+    "ProjectDocumentAccountDto": {
+      "fullName": "string",
+      "id": "integer:int64",
+      "username": "string"
+    },
+    "ProjectDocumentDto": {
+      "createdDate": "string:date-time",
+      "description": "string",
+      "filePath": "string",
+      "id": "integer:int64",
+      "name": "string",
+      "project": "ProjectDocumentProjectDto",
+      "status": "integer:int32",
+      "uploadAccount": "ProjectDocumentAccountDto"
+    },
+    "ProjectDocumentProjectDto": {
+      "code": "string",
+      "id": "integer:int64",
+      "name": "string"
+    },
     "ProjectDto": {
       "avatarPath": "string",
       "bannerPath": "string",
@@ -1605,6 +1872,31 @@
       "numberOfMembers": "integer:int32",
       "startAt": "string:date-time",
       "status": "integer:int32"
+    },
+    "ProjectMemberAccountDto": {
+      "avatarPath": "string",
+      "fullName": "string",
+      "id": "integer:int64",
+      "username": "string"
+    },
+    "ProjectMemberDto": {
+      "id": "integer:int64",
+      "isManager": "boolean",
+      "jobProfile": "ProjectMemberJobProfileDto",
+      "project": "ProjectMemberProjectDto",
+      "status": "integer:int32"
+    },
+    "ProjectMemberJobProfileDto": {
+      "account": "ProjectMemberAccountDto",
+      "company": "CompanyAutoCompleteDto",
+      "id": "integer:int64",
+      "jobTitle": "string"
+    },
+    "ProjectMemberProjectDto": {
+      "code": "string",
+      "company": "CompanyAutoCompleteDto",
+      "id": "integer:int64",
+      "name": "string"
     },
     "PushNotificationForm": {
       "accountAppIds": "integer:int64[] (required)",
@@ -1665,6 +1957,16 @@
       "totalElements": "integer:int64",
       "totalPages": "integer:int32"
     },
+    "ResponseListDtoOfListOfJobProfileAutoCompleteDto": {
+      "content": "JobProfileAutoCompleteDto[]",
+      "totalElements": "integer:int64",
+      "totalPages": "integer:int32"
+    },
+    "ResponseListDtoOfListOfJobProfileDto": {
+      "content": "JobProfileDto[]",
+      "totalElements": "integer:int64",
+      "totalPages": "integer:int32"
+    },
     "ResponseListDtoOfListOfNotificationDto": {
       "content": "NotificationDto[]",
       "totalElements": "integer:int64",
@@ -1680,8 +1982,18 @@
       "totalElements": "integer:int64",
       "totalPages": "integer:int32"
     },
+    "ResponseListDtoOfListOfProjectDocumentDto": {
+      "content": "ProjectDocumentDto[]",
+      "totalElements": "integer:int64",
+      "totalPages": "integer:int32"
+    },
     "ResponseListDtoOfListOfProjectDto": {
       "content": "ProjectDto[]",
+      "totalElements": "integer:int64",
+      "totalPages": "integer:int32"
+    },
+    "ResponseListDtoOfListOfProjectMemberDto": {
+      "content": "ProjectMemberDto[]",
       "totalElements": "integer:int64",
       "totalPages": "integer:int32"
     },
@@ -1851,6 +2163,17 @@
       "platform": "integer:int32 (required)",
       "voIPToken": "string"
     },
+    "UpdateJobProfileForm": {
+      "accountId": "integer:int64 (required)",
+      "companyId": "integer:int64 (required)",
+      "grossSalary": "number",
+      "id": "integer:int64 (required)",
+      "isPermanent": "boolean (required)",
+      "jobDescription": "string",
+      "jobTitle": "string (required)",
+      "joinAt": "string:date-time",
+      "status": "integer:int32 (required)"
+    },
     "UpdateMfaForm": {
       "id": "integer:int64 (required)"
     },
@@ -1879,6 +2202,13 @@
       "id": "integer:int64 (required)",
       "name": "string (required)"
     },
+    "UpdateProjectDocumentForm": {
+      "description": "string",
+      "filePath": "string (required)",
+      "id": "integer:int64 (required)",
+      "name": "string (required)",
+      "status": "integer:int32 (required)"
+    },
     "UpdateProjectForm": {
       "avatarPath": "string",
       "bannerPath": "string",
@@ -1890,6 +2220,11 @@
       "name": "string (required)",
       "numberOfMembers": "integer:int32",
       "startAt": "string:date-time",
+      "status": "integer:int32 (required)"
+    },
+    "UpdateProjectMemberForm": {
+      "id": "integer:int64 (required)",
+      "isManager": "boolean (required)",
       "status": "integer:int32 (required)"
     },
     "UpdateRoleForm": {
