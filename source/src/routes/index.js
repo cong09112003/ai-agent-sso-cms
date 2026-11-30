@@ -2,6 +2,8 @@ import { PageNotAllowed, PageNotFound } from '@components/cms';
 import appRoutes from '@modules/app/routes';
 import companyRoutes from '@modules/company/routes';
 import customerRoutes from '@modules/customer/routes';
+import jobGroupRoutes from '@modules/job-group/routes';
+import jobPositionRoutes from '@modules/job-position/routes';
 import jobProfileRoutes from '@modules/job-profile/routes';
 import Dashboard from '@modules/entry';
 import LoginPage, { GithubCallbackPage } from '@modules/login/index';
@@ -54,6 +56,8 @@ const routes = {
     ...customerRoutes,
     ...companyRoutes,
     ...projectRoutes,
+    ...jobGroupRoutes,
+    ...jobPositionRoutes,
     ...jobProfileRoutes,
     ...projectMemberRoutes,
     ...projectDocumentRoutes,
