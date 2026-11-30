@@ -195,6 +195,40 @@ export const ErrorCode = {
         message: "Mã dự án đã tồn tại!",
     },
 
+    // Starting error code Job profile / Project member / Project document
+    "ERROR-JOB-PROFILE-0000": {
+        code: "ERROR-JOB-PROFILE-0000",
+        message: "Không tìm thấy hồ sơ công việc!",
+    },
+    "ERROR-JOB-PROFILE-0001": {
+        code: "ERROR-JOB-PROFILE-0001",
+        message: "Hồ sơ công việc đang là thành viên dự án, không thể xoá!",
+    },
+    "ERROR-PROJECT-MEMBER-0000": {
+        code: "ERROR-PROJECT-MEMBER-0000",
+        message: "Không tìm thấy thành viên dự án!",
+    },
+    "ERROR-PROJECT-MEMBER-0001": {
+        code: "ERROR-PROJECT-MEMBER-0001",
+        message: "Hồ sơ công việc không thuộc doanh nghiệp của dự án!",
+    },
+    "ERROR-PROJECT-MEMBER-0002": {
+        code: "ERROR-PROJECT-MEMBER-0002",
+        message: "Hồ sơ công việc đã là thành viên của dự án!",
+    },
+    "ERROR-PROJECT-DOCUMENT-0000": {
+        code: "ERROR-PROJECT-DOCUMENT-0000",
+        message: "Không tìm thấy tài liệu dự án!",
+    },
+    "ERROR-COMPANY-0003": {
+        code: "ERROR-COMPANY-0003",
+        message: "Doanh nghiệp đang có hồ sơ công việc, không thể xoá!",
+    },
+    "ERROR-PROJECT-0002": {
+        code: "ERROR-PROJECT-0002",
+        message: "Dự án đang có thành viên hoặc tài liệu, không thể xoá!",
+    },
+
     // Starting error code DATABASE_ERROR
     "ERROR-DB-QUERY-0000": {
         code: "ERROR-DB-QUERY-0000",

@@ -49,6 +49,24 @@ export const navMenuConfig = [
                 path: routes.projectListPage.path,
                 permission: [apiConfig.project.getList.permissionCode],
             },
+            {
+                label: <FormattedMessage defaultMessage="Hồ sơ công việc" />,
+                key: 'job-profile',
+                path: routes.jobProfileListPage.path,
+                permission: [apiConfig.jobProfile.getList.permissionCode],
+            },
+            {
+                label: <FormattedMessage defaultMessage="Thành viên dự án" />,
+                key: 'project-member',
+                path: routes.projectMemberListPage.path,
+                permission: [apiConfig.projectMember.getList.permissionCode],
+            },
+            {
+                label: <FormattedMessage defaultMessage="Tài liệu dự án" />,
+                key: 'project-document',
+                path: routes.projectDocumentListPage.path,
+                permission: [apiConfig.projectDocument.getList.permissionCode],
+            },
         ],
     },
 

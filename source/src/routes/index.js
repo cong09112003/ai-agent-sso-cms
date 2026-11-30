@@ -2,11 +2,14 @@ import { PageNotAllowed, PageNotFound } from '@components/cms';
 import appRoutes from '@modules/app/routes';
 import companyRoutes from '@modules/company/routes';
 import customerRoutes from '@modules/customer/routes';
+import jobProfileRoutes from '@modules/job-profile/routes';
 import Dashboard from '@modules/entry';
 import LoginPage, { GithubCallbackPage } from '@modules/login/index';
 import managerRoutes from '@modules/manager/routes';
 import ProfilePage from '@modules/profile/index';
 import projectRoutes from '@modules/project/routes';
+import projectDocumentRoutes from '@modules/project-document/routes';
+import projectMemberRoutes from '@modules/project-member/routes';
 import adminsRoutes from '@modules/user/routes';
 
 /*
@@ -51,6 +54,9 @@ const routes = {
     ...customerRoutes,
     ...companyRoutes,
     ...projectRoutes,
+    ...jobProfileRoutes,
+    ...projectMemberRoutes,
+    ...projectDocumentRoutes,
     ...appRoutes,
     // keep this at last
     notFound: {

@@ -1052,6 +1052,107 @@ const apiConfig = {
             headers: baseHeader,
         },
     },
+    jobProfile: {
+        getList: {
+            baseURL: `${apiUrl}v1/job-profile/list`,
+            method: `GET`,
+            headers: baseHeader,
+            permissionCode: "JOB_PROFILE_L",
+        },
+        getById: {
+            baseURL: `${apiUrl}v1/job-profile/get/:id`,
+            method: `GET`,
+            headers: baseHeader,
+            permissionCode: "JOB_PROFILE_V",
+        },
+        create: {
+            baseURL: `${apiUrl}v1/job-profile/create`,
+            method: `POST`,
+            headers: baseHeader,
+            permissionCode: "JOB_PROFILE_C",
+        },
+        update: {
+            baseURL: `${apiUrl}v1/job-profile/update`,
+            method: `PUT`,
+            headers: baseHeader,
+            permissionCode: "JOB_PROFILE_U",
+        },
+        delete: {
+            baseURL: `${apiUrl}v1/job-profile/delete/:id`,
+            method: `DELETE`,
+            headers: baseHeader,
+            permissionCode: "JOB_PROFILE_D",
+        },
+        autocomplete: {
+            baseURL: `${apiUrl}v1/job-profile/auto-complete`,
+            method: `GET`,
+            headers: baseHeader,
+        },
+    },
+    projectMember: {
+        getList: {
+            baseURL: `${apiUrl}v1/project-member/list`,
+            method: `GET`,
+            headers: baseHeader,
+            permissionCode: "PROJECT_MEMBER_L",
+        },
+        getById: {
+            baseURL: `${apiUrl}v1/project-member/get/:id`,
+            method: `GET`,
+            headers: baseHeader,
+            permissionCode: "PROJECT_MEMBER_V",
+        },
+        create: {
+            baseURL: `${apiUrl}v1/project-member/create`,
+            method: `POST`,
+            headers: baseHeader,
+            permissionCode: "PROJECT_MEMBER_C",
+        },
+        update: {
+            baseURL: `${apiUrl}v1/project-member/update`,
+            method: `PUT`,
+            headers: baseHeader,
+            permissionCode: "PROJECT_MEMBER_U",
+        },
+        delete: {
+            baseURL: `${apiUrl}v1/project-member/delete/:id`,
+            method: `DELETE`,
+            headers: baseHeader,
+            permissionCode: "PROJECT_MEMBER_D",
+        },
+    },
+    projectDocument: {
+        getList: {
+            baseURL: `${apiUrl}v1/project-document/list`,
+            method: `GET`,
+            headers: baseHeader,
+            permissionCode: "PROJECT_DOCUMENT_L",
+        },
+        getById: {
+            baseURL: `${apiUrl}v1/project-document/get/:id`,
+            method: `GET`,
+            headers: baseHeader,
+            permissionCode: "PROJECT_DOCUMENT_V",
+        },
+        create: {
+            baseURL: `${apiUrl}v1/project-document/create`,
+            method: `POST`,
+            headers: baseHeader,
+            permissionCode: "PROJECT_DOCUMENT_C",
+        },
+        update: {
+            baseURL: `${apiUrl}v1/project-document/update`,
+            method: `PUT`,
+            headers: baseHeader,
+            permissionCode: "PROJECT_DOCUMENT_U",
+        },
+        delete: {
+            baseURL: `${apiUrl}v1/project-document/delete/:id`,
+            method: `DELETE`,
+            headers: baseHeader,
+            permissionCode: "PROJECT_DOCUMENT_D",
+        },
+    },
 };
 
 export default apiConfig;
