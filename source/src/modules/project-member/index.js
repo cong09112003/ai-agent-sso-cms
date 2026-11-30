@@ -63,8 +63,8 @@ function ProjectMemberListPage() {
         },
         {
             title: <FormattedMessage defaultMessage="Chức danh" />,
-            dataIndex: ['jobProfile', 'jobTitle'],
-            key: 'jobTitle',
+            dataIndex: ['jobProfile', 'jobPosition', 'name'],
+            key: 'jobPosition',
         },
         {
             title: <FormattedMessage defaultMessage="Doanh nghiệp" />,

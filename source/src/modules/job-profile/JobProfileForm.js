@@ -4,16 +4,20 @@ import { statusOptions } from '@constants/masterData';
 import useBasicForm from '@hooks/useBasicForm';
 import useFetch from '@hooks/useFetch';
 import useTranslate from '@hooks/useTranslate';
-import { BaseForm, BooleanField, DatePickerField, SelectField, TextField } from '@components/cms';
+import { BaseForm, BooleanField, DatePickerField, SelectField } from '@components/cms';
 import MaskedNumberField from '@components/common/form/MaskedNumberField';
 import RichTextField from '@components/common/form/RichTextField';
 import { Card, Col, Row } from 'antd';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
-import React, { useEffect } from 'react';
-import { FormattedMessage } from 'react-intl';
+import React, { useEffect, useState } from 'react';
+import { defineMessages, FormattedMessage } from 'react-intl';
 
 dayjs.extend(customParseFormat);
+
+const messages = defineMessages({
+    jobPosition: 'Vị trí công việc',
+});
 
 const JobProfileForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues, isEditing }) => {
     const translate = useTranslate();
@@ -39,10 +43,36 @@ const JobProfileForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFor
     const allCompanyOptions = withCurrent(companyOptions, dataDetail?.company, (item) => item.name);
     const allAccountOptions = withCurrent(accountOptions, dataDetail?.account, (item) => item.fullName || item.username);
 
+    const [companyId, setCompanyId] = useState(null);
+    const { data: positionOptions, execute: fetchPositions } = useFetch(apiConfig.jobPosition.autocomplete, {
+        mappingData: ({ data }) =>
+            data.content.map((item) => ({ value: item.id, label: item.name })),
+    });
+    // old rows have no position (jobPosition is null) so the current one is only added when present
+    const currentPosition = dataDetail?.jobPosition;
+    const allPositionOptions =
+        companyId && companyId === dataDetail?.company?.id && currentPosition
+            ? withCurrent(positionOptions, currentPosition, (item) => item.name)
+            : positionOptions || [];
+
     const { form, mixinFuncs, onValuesChange } = useBasicForm({
         onSubmit,
         setIsChangedFormValues,
     });
+
+    useEffect(() => {
+        if (companyId) {
+            fetchPositions({ params: { companyId, page: 0, size: 1000 } });
+        }
+    }, [companyId]);
+
+    const handleValuesChange = (changedValues, allValues) => {
+        if (changedValues.companyId !== undefined) {
+            form.setFieldsValue({ jobPositionId: undefined });
+            setCompanyId(changedValues.companyId || null);
+        }
+        onValuesChange(changedValues, allValues);
+    };
 
     const handleSubmit = (values) => {
         return mixinFuncs.handleSubmit({
@@ -67,12 +97,14 @@ const JobProfileForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFor
             ...dataDetail,
             accountId: dataDetail?.account?.id,
             companyId: dataDetail?.company?.id,
+            jobPositionId: dataDetail?.jobPosition?.id,
             joinAt: dataDetail?.joinAt ? dayjs(dataDetail.joinAt, DEFAULT_FORMAT) : null,
         });
+        setCompanyId(dataDetail?.company?.id || null);
     }, [dataDetail]);
 
     return (
-        <BaseForm id={formId} onFinish={handleSubmit} form={form} onValuesChange={onValuesChange}>
+        <BaseForm id={formId} onFinish={handleSubmit} form={form} onValuesChange={handleValuesChange}>
             <Card className="card-form" bordered={false}>
                 <Row gutter={10}>
                     <Col span={12}>
@@ -92,11 +124,12 @@ const JobProfileForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFor
                         />
                     </Col>
                     <Col span={12}>
-                        <TextField
-                            name="jobTitle"
-                            label={<FormattedMessage defaultMessage="Chức danh" />}
+                        <SelectField
                             required
-                            fieldProps={{ maxLength: 255 }}
+                            disabled={!companyId}
+                            label={translate.formatMessage(messages.jobPosition)}
+                            name="jobPositionId"
+                            options={allPositionOptions}
                         />
                     </Col>
                     <Col span={12}>

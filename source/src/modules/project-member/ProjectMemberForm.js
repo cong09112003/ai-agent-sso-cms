@@ -9,7 +9,7 @@ import React, { useEffect, useState } from 'react';
 import { FormattedMessage } from 'react-intl';
 
 const jobProfileLabel = (item) =>
-    [item.account?.fullName || item.account?.username, item.jobTitle].filter(Boolean).join(' - ');
+    [item.account?.fullName || item.account?.username, item.jobPosition?.name].filter(Boolean).join(' - ');
 
 const ProjectMemberForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues, isEditing }) => {
     const translate = useTranslate();

@@ -1089,6 +1089,80 @@ const apiConfig = {
             headers: baseHeader,
         },
     },
+    jobGroup: {
+        getList: {
+            baseURL: `${apiUrl}v1/job-group/list`,
+            method: `GET`,
+            headers: baseHeader,
+            permissionCode: "JOB_GROUP_L",
+        },
+        getById: {
+            baseURL: `${apiUrl}v1/job-group/get/:id`,
+            method: `GET`,
+            headers: baseHeader,
+            permissionCode: "JOB_GROUP_V",
+        },
+        create: {
+            baseURL: `${apiUrl}v1/job-group/create`,
+            method: `POST`,
+            headers: baseHeader,
+            permissionCode: "JOB_GROUP_C",
+        },
+        update: {
+            baseURL: `${apiUrl}v1/job-group/update`,
+            method: `PUT`,
+            headers: baseHeader,
+            permissionCode: "JOB_GROUP_U",
+        },
+        delete: {
+            baseURL: `${apiUrl}v1/job-group/delete/:id`,
+            method: `DELETE`,
+            headers: baseHeader,
+            permissionCode: "JOB_GROUP_D",
+        },
+        autocomplete: {
+            baseURL: `${apiUrl}v1/job-group/auto-complete`,
+            method: `GET`,
+            headers: baseHeader,
+        },
+    },
+    jobPosition: {
+        getList: {
+            baseURL: `${apiUrl}v1/job-position/list`,
+            method: `GET`,
+            headers: baseHeader,
+            permissionCode: "JOB_POSITION_L",
+        },
+        getById: {
+            baseURL: `${apiUrl}v1/job-position/get/:id`,
+            method: `GET`,
+            headers: baseHeader,
+            permissionCode: "JOB_POSITION_V",
+        },
+        create: {
+            baseURL: `${apiUrl}v1/job-position/create`,
+            method: `POST`,
+            headers: baseHeader,
+            permissionCode: "JOB_POSITION_C",
+        },
+        update: {
+            baseURL: `${apiUrl}v1/job-position/update`,
+            method: `PUT`,
+            headers: baseHeader,
+            permissionCode: "JOB_POSITION_U",
+        },
+        delete: {
+            baseURL: `${apiUrl}v1/job-position/delete/:id`,
+            method: `DELETE`,
+            headers: baseHeader,
+            permissionCode: "JOB_POSITION_D",
+        },
+        autocomplete: {
+            baseURL: `${apiUrl}v1/job-position/auto-complete`,
+            method: `GET`,
+            headers: baseHeader,
+        },
+    },
     projectMember: {
         getList: {
             baseURL: `${apiUrl}v1/project-member/list`,
