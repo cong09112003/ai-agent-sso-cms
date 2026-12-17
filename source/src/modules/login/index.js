@@ -329,7 +329,7 @@ const LoginPage = ({ githubCallback = false }) => {
         }
         setCacheAccessToken(res?.access_token);
         setData(storageKeys.USER_KIND, res?.user_kind);
-        setData(storageKeys.IS_MFA_ENABLE, res?.isMfaEnable);
+        setData(storageKeys.IS_MFA_ENABLE, res?.is_mfa_enable);
         executeGetProfile({ kind: res.user_kind });
     };
 

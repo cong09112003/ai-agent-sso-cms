@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Runs on the server (piped over SSH by the GitHub Actions workflow).
 # Replaces the app container with an already-loaded image, waits for the Docker healthcheck,
-# rolls back to the previous image if the new one is not healthy, then removes old images
-# so only the new image and the previous one remain.
+# rolls back to the previous image if the new one is not healthy, then removes every other image
+# so only the running one remains (at most 2 exist during a deploy).
 #
 # Usage: remote-deploy.sh <app-name> <image:tag> <host-port>
 set -euo pipefail
@@ -23,12 +23,14 @@ run_container() {
         "$1" >/dev/null
 }
 
-# Remove every tag of this app's image repository except the new image and the previous one
+# Remove every tag of this app's image repository except the one image that is running ($1)
 prune_images() {
+    local keep="$1"
     docker images "${IMAGE%:*}" --format '{{.Repository}}:{{.Tag}}' \
-        | grep -vxF -e "$IMAGE" -e "${PREVIOUS_IMAGE:-$IMAGE}" \
+        | grep -vxF -e "$keep" \
         | xargs -r docker rmi >/dev/null 2>&1 || true
-    echo "Kept images: ${IMAGE}${PREVIOUS_IMAGE:+, ${PREVIOUS_IMAGE}}"
+    docker image prune -f >/dev/null 2>&1 || true
+    echo "Kept image: ${keep}"
 }
 
 wait_healthy() {
@@ -55,9 +57,9 @@ else
     docker rm -f "$APP_NAME" >/dev/null 2>&1 || true
     if [ -n "$PREVIOUS_IMAGE" ] && [ "$PREVIOUS_IMAGE" != "$IMAGE" ]; then
         run_container "$PREVIOUS_IMAGE" && echo "Rolled back to ${PREVIOUS_IMAGE}" >&2
+        prune_images "$PREVIOUS_IMAGE"
     fi
-    prune_images
     exit 1
 fi
 
-prune_images
+prune_images "$IMAGE"
