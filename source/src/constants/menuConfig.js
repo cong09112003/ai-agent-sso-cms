@@ -43,42 +43,6 @@ export const navMenuConfig = [
                 path: routes.companyListPage.path,
                 permission: [apiConfig.company.getList.permissionCode],
             },
-            {
-                label: <FormattedMessage defaultMessage="Nhóm công việc" />,
-                key: 'job-group',
-                path: routes.jobGroupListPage.path,
-                permission: [apiConfig.jobGroup.getList.permissionCode],
-            },
-            {
-                label: <FormattedMessage defaultMessage="Vị trí công việc" />,
-                key: 'job-position',
-                path: routes.jobPositionListPage.path,
-                permission: [apiConfig.jobPosition.getList.permissionCode],
-            },
-            {
-                label: <FormattedMessage defaultMessage="Quản lý dự án" />,
-                key: 'project-management',
-                path: routes.projectListPage.path,
-                permission: [apiConfig.project.getList.permissionCode],
-            },
-            {
-                label: <FormattedMessage defaultMessage="Hồ sơ công việc" />,
-                key: 'job-profile',
-                path: routes.jobProfileListPage.path,
-                permission: [apiConfig.jobProfile.getList.permissionCode],
-            },
-            {
-                label: <FormattedMessage defaultMessage="Thành viên dự án" />,
-                key: 'project-member',
-                path: routes.projectMemberListPage.path,
-                permission: [apiConfig.projectMember.getList.permissionCode],
-            },
-            {
-                label: <FormattedMessage defaultMessage="Tài liệu dự án" />,
-                key: 'project-document',
-                path: routes.projectDocumentListPage.path,
-                permission: [apiConfig.projectDocument.getList.permissionCode],
-            },
         ],
     },
 

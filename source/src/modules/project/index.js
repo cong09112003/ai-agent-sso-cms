@@ -6,9 +6,11 @@ import { statusOptions } from '@constants/masterData';
 import useFetch from '@hooks/useFetch';
 import useListBase from '@hooks/useListBase';
 import useTranslate from '@hooks/useTranslate';
-import { BaseTable, ListPage, PageWrapper } from '@components/cms';
+import { BaseTable, ListPage } from '@components/cms';
+import OptionalPageWrapper from '@components/common/OptionalPageWrapper';
 import SsoAvatar from '@components/common/SsoAvatar';
 import { orderNumber } from '@utils';
+import { applyCompanyListOverrides } from '@utils/companyContext';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 import React from 'react';
@@ -24,7 +26,7 @@ const messageIntl = defineMessages({
     searchStatus: 'Tình trạng',
 });
 
-function ProjectListPage() {
+function ProjectListPage({ companyId, companyName, savePath }) {
     const translate = useTranslate();
     const statusValues = translate.formatKeys(statusOptions, ['label']);
     const { data, mixinFuncs, queryFilter, loading, pagination, changePagination } = useListBase({
@@ -42,6 +44,7 @@ function ProjectListPage() {
                     };
                 }
             };
+            applyCompanyListOverrides(funcs, { companyId, companyName, savePath });
         },
     });
 
@@ -74,7 +77,7 @@ function ProjectListPage() {
             dataIndex: 'name',
             key: 'name',
         },
-        {
+        !companyId && {
             title: <FormattedMessage defaultMessage="Doanh nghiệp" />,
             dataIndex: ['company', 'name'],
             key: 'company',
@@ -101,10 +104,10 @@ function ProjectListPage() {
         },
         mixinFuncs.renderStatusColumn({ width: '100px' }),
         mixinFuncs.renderActionColumn({ edit: true, delete: true }, { width: '120px', fixed: 'right' }),
-    ];
+    ].filter(Boolean);
 
     const searchFields = [
-        {
+        !companyId && {
             key: 'companyId',
             placeholder: translate.formatMessage(messageIntl.searchCompany),
             type: FieldTypes.AUTOCOMPLETE,
@@ -129,10 +132,10 @@ function ProjectListPage() {
             type: FieldTypes.SELECT,
             options: statusValues,
         },
-    ];
+    ].filter(Boolean);
 
     return (
-        <PageWrapper routes={[{ breadcrumbName: translate.formatMessage(messageIntl.objectName) }]}>
+        <OptionalPageWrapper embedded={!!companyId} routes={[{ breadcrumbName: translate.formatMessage(messageIntl.objectName) }]}>
             <ListPage
                 searchForm={mixinFuncs.renderSearchForm({ fields: searchFields, initialValues: queryFilter })}
                 actionBar={mixinFuncs.renderActionBar()}
@@ -147,7 +150,7 @@ function ProjectListPage() {
                     />
                 }
             />
-        </PageWrapper>
+        </OptionalPageWrapper>
     );
 }
 

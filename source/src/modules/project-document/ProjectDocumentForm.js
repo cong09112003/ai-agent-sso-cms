@@ -10,13 +10,13 @@ import React, { useEffect } from 'react';
 import { FormattedMessage } from 'react-intl';
 import DocumentFileField from './DocumentFileField';
 
-const ProjectDocumentForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues, isEditing }) => {
+const ProjectDocumentForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues, isEditing, fixedCompanyId }) => {
     const translate = useTranslate();
     const statusValues = translate.formatKeys(statusOptions, ['label']);
 
     const { data: projectOptions } = useFetch(apiConfig.project.autocomplete, {
         immediate: true,
-        params: { page: 0, size: 1000 },
+        params: { page: 0, size: 1000, companyId: fixedCompanyId },
         mappingData: ({ data }) => data.content.map((item) => ({ value: item.id, label: item.name })),
     });
 

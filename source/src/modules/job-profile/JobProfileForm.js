@@ -19,7 +19,7 @@ const messages = defineMessages({
     jobPosition: 'Vị trí công việc',
 });
 
-const JobProfileForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues, isEditing }) => {
+const JobProfileForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues, isEditing, fixedCompanyId }) => {
     const translate = useTranslate();
     const statusValues = translate.formatKeys(statusOptions, ['label']);
 
@@ -96,11 +96,11 @@ const JobProfileForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFor
         form.setFieldsValue({
             ...dataDetail,
             accountId: dataDetail?.account?.id,
-            companyId: dataDetail?.company?.id,
+            companyId: dataDetail?.company?.id || fixedCompanyId,
             jobPositionId: dataDetail?.jobPosition?.id,
             joinAt: dataDetail?.joinAt ? dayjs(dataDetail.joinAt, DEFAULT_FORMAT) : null,
         });
-        setCompanyId(dataDetail?.company?.id || null);
+        setCompanyId(dataDetail?.company?.id || fixedCompanyId || null);
     }, [dataDetail]);
 
     return (
@@ -118,6 +118,7 @@ const JobProfileForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFor
                     <Col span={12}>
                         <SelectField
                             required
+                            disabled={!!fixedCompanyId}
                             label={<FormattedMessage defaultMessage="Doanh nghiệp" />}
                             name="companyId"
                             options={allCompanyOptions}

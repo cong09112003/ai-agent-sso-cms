@@ -17,7 +17,7 @@ const messages = defineMessages({
     status: 'Tình trạng',
 });
 
-const JobPositionForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues, isEditing }) => {
+const JobPositionForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues, isEditing, fixedCompanyId }) => {
     const translate = useTranslate();
     const statusValues = translate.formatKeys(statusOptions, ['label']);
     const [companyId, setCompanyId] = useState(null);
@@ -77,10 +77,10 @@ const JobPositionForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFo
     useEffect(() => {
         form.setFieldsValue({
             ...dataDetail,
-            companyId: dataDetail?.company?.id,
+            companyId: dataDetail?.company?.id || fixedCompanyId,
             jobGroupId: dataDetail?.jobGroup?.id,
         });
-        setCompanyId(dataDetail?.company?.id || null);
+        setCompanyId(dataDetail?.company?.id || fixedCompanyId || null);
     }, [dataDetail]);
 
     return (
@@ -90,6 +90,7 @@ const JobPositionForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFo
                     <Col span={12}>
                         <SelectField
                             required
+                            disabled={!!fixedCompanyId}
                             label={translate.formatMessage(messages.company)}
                             name="companyId"
                             options={allCompanyOptions}

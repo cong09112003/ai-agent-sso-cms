@@ -1,27 +1,33 @@
-import { BankOutlined } from '@ant-design/icons';
+import { BankOutlined, SettingOutlined } from '@ant-design/icons';
 import { DEFAULT_TABLE_ITEM_SIZE } from '@constants';
 import apiConfig from '@constants/apiConfig';
 import { FieldTypes } from '@constants/formConfig';
 import { statusOptions } from '@constants/masterData';
 import useListBase from '@hooks/useListBase';
 import useTranslate from '@hooks/useTranslate';
-import { BaseTable, ListPage, PageWrapper } from '@components/cms';
+import { BaseTable, BaseTooltip, ListPage, PageWrapper } from '@components/cms';
 import SsoAvatar from '@components/common/SsoAvatar';
 import { CountryLabel, getCountryOptions } from '@library/country';
+import routes from '@routes';
 import { orderNumber } from '@utils';
+import { getCompanyTabsUrl } from '@utils/companyContext';
+import { Button } from 'antd';
 import React from 'react';
 import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
+import { useNavigate } from 'react-router-dom';
 
 const messageIntl = defineMessages({
     objectName: 'Doanh nghiệp',
     searchName: 'Tên doanh nghiệp',
     searchStatus: 'Tình trạng',
     searchNation: 'Quốc gia',
+    manage: 'Quản lý',
 });
 
 function CompanyListPage() {
     const translate = useTranslate();
     const { locale } = useIntl();
+    const navigate = useNavigate();
     const statusValues = translate.formatKeys(statusOptions, ['label']);
     const { data, mixinFuncs, queryFilter, loading, pagination, changePagination } = useListBase({
         apiConfig: apiConfig.company,
@@ -38,6 +44,23 @@ function CompanyListPage() {
                     };
                 }
             };
+            funcs.additionalActionColumnButtons = () => ({
+                manage: ({ id, name }) => (
+                    <BaseTooltip title={translate.formatMessage(messageIntl.manage)}>
+                        <Button
+                            type="link"
+                            style={{ padding: 0 }}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                localStorage.removeItem(routes.companyTabPage.keyActiveTab);
+                                navigate(getCompanyTabsUrl({ companyId: id, companyName: name }));
+                            }}
+                        >
+                            <SettingOutlined size={16} />
+                        </Button>
+                    </BaseTooltip>
+                ),
+            });
         },
     });
 
@@ -82,7 +105,7 @@ function CompanyListPage() {
                 ) : null,
         },
         mixinFuncs.renderStatusColumn({ width: '100px' }),
-        mixinFuncs.renderActionColumn({ edit: true, delete: true }, { width: '120px', fixed: 'right' }),
+        mixinFuncs.renderActionColumn({ manage: true, edit: true, delete: true }, { width: '120px', fixed: 'right' }),
     ];
 
     const searchFields = [

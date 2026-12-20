@@ -27,7 +27,7 @@ const messages = defineMessages({
     uploadFailed: 'Tải ảnh lên thất bại',
 });
 
-const ProjectForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues, isEditing }) => {
+const ProjectForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues, isEditing, fixedCompanyId }) => {
     const translate = useTranslate();
     const intl = useIntl();
     const statusValues = translate.formatKeys(statusOptions, ['label']);
@@ -94,7 +94,7 @@ const ProjectForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormVa
     useEffect(() => {
         form.setFieldsValue({
             ...dataDetail,
-            companyId: dataDetail?.company?.id,
+            companyId: dataDetail?.company?.id || fixedCompanyId,
             startAt: dataDetail?.startAt ? dayjs(dataDetail.startAt, DEFAULT_FORMAT) : null,
         });
         setAvatarPath(dataDetail?.avatarPath);
@@ -132,6 +132,7 @@ const ProjectForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormVa
                     <Col span={12}>
                         <SelectField
                             required
+                            disabled={!!fixedCompanyId}
                             label={<FormattedMessage defaultMessage="Doanh nghiệp" />}
                             name="companyId"
                             options={allCompanyOptions}

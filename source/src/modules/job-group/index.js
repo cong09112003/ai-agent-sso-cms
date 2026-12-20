@@ -5,8 +5,10 @@ import { statusOptions } from '@constants/masterData';
 import useFetch from '@hooks/useFetch';
 import useListBase from '@hooks/useListBase';
 import useTranslate from '@hooks/useTranslate';
-import { BaseTable, ListPage, PageWrapper } from '@components/cms';
+import { BaseTable, ListPage } from '@components/cms';
+import OptionalPageWrapper from '@components/common/OptionalPageWrapper';
 import { orderNumber } from '@utils';
+import { applyCompanyListOverrides } from '@utils/companyContext';
 import React from 'react';
 import { defineMessages } from 'react-intl';
 
@@ -19,7 +21,7 @@ const messageIntl = defineMessages({
     colCompany: 'Doanh nghiệp',
 });
 
-function JobGroupListPage() {
+function JobGroupListPage({ companyId, companyName, savePath }) {
     const translate = useTranslate();
     const statusValues = translate.formatKeys(statusOptions, ['label']);
     const { data, mixinFuncs, queryFilter, loading, pagination, changePagination } = useListBase({
@@ -37,6 +39,7 @@ function JobGroupListPage() {
                     };
                 }
             };
+            applyCompanyListOverrides(funcs, { companyId, companyName, savePath });
         },
     });
 
@@ -54,17 +57,17 @@ function JobGroupListPage() {
             dataIndex: 'name',
             key: 'name',
         },
-        {
+        !companyId && {
             title: translate.formatMessage(messageIntl.colCompany),
             dataIndex: ['company', 'name'],
             key: 'company',
         },
         mixinFuncs.renderStatusColumn({ width: '100px' }),
         mixinFuncs.renderActionColumn({ edit: true, delete: true }, { width: '120px', fixed: 'right' }),
-    ];
+    ].filter(Boolean);
 
     const searchFields = [
-        {
+        !companyId && {
             key: 'companyId',
             placeholder: translate.formatMessage(messageIntl.searchCompany),
             type: FieldTypes.AUTOCOMPLETE,
@@ -85,10 +88,10 @@ function JobGroupListPage() {
             type: FieldTypes.SELECT,
             options: statusValues,
         },
-    ];
+    ].filter(Boolean);
 
     return (
-        <PageWrapper routes={[{ breadcrumbName: translate.formatMessage(messageIntl.objectName) }]}>
+        <OptionalPageWrapper embedded={!!companyId} routes={[{ breadcrumbName: translate.formatMessage(messageIntl.objectName) }]}>
             <ListPage
                 searchForm={mixinFuncs.renderSearchForm({ fields: searchFields, initialValues: queryFilter })}
                 actionBar={mixinFuncs.renderActionBar()}
@@ -103,7 +106,7 @@ function JobGroupListPage() {
                     />
                 }
             />
-        </PageWrapper>
+        </OptionalPageWrapper>
     );
 }
 

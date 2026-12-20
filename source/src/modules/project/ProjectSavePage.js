@@ -3,17 +3,24 @@ import useSaveBase from '@hooks/useSaveBase';
 import useTranslate from '@hooks/useTranslate';
 import { PageWrapper } from '@components/cms';
 import { showErrorMessage } from '@services/notifyService';
+import { getCompanyBreadcrumbs, getCompanyContext, getCompanyTabsUrl } from '@utils/companyContext';
 import React from 'react';
 import { defineMessages } from 'react-intl';
+import { useLocation } from 'react-router-dom';
 import ProjectForm from './ProjectForm';
 import routes from './routes';
 
 const message = defineMessages({
+    company: 'Doanh nghiệp',
     objectName: 'Dự án',
 });
 
 const ProjectSavePage = () => {
     const translate = useTranslate();
+    const location = useLocation();
+    // set when the page is opened from a company tab
+    const companyContext = getCompanyContext(location);
+    const { companyId } = companyContext;
 
     const { detail, mixinFuncs, setIsChangedFormValues, isEditing, title, setSubmit } = useSaveBase({
         apiConfig: {
@@ -22,7 +29,7 @@ const ProjectSavePage = () => {
             update: apiConfig.project.update,
         },
         options: {
-            getListUrl: routes.projectListPage.path,
+            getListUrl: companyId ? getCompanyTabsUrl(companyContext) : routes.projectListPage.path,
             objectName: translate.formatMessage(message.objectName),
         },
         override: (funcs) => {
@@ -47,11 +54,12 @@ const ProjectSavePage = () => {
     return (
         <PageWrapper
             routes={[
-                { breadcrumbName: translate.formatMessage(message.objectName), path: routes.projectListPage.path },
+                ...(companyId ? getCompanyBreadcrumbs(companyContext, translate.formatMessage(message.company)) : [{ breadcrumbName: translate.formatMessage(message.objectName), path: routes.projectListPage.path }]),
                 { breadcrumbName: title },
             ]}
         >
             <ProjectForm
+                fixedCompanyId={companyId ? Number(companyId) : undefined}
                 setIsChangedFormValues={setIsChangedFormValues}
                 dataDetail={detail ? detail : {}}
                 formId={mixinFuncs.getFormId()}

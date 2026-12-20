@@ -5,8 +5,10 @@ import { FieldTypes } from '@constants/formConfig';
 import useFetch from '@hooks/useFetch';
 import useListBase from '@hooks/useListBase';
 import useTranslate from '@hooks/useTranslate';
-import { BaseTable, ListPage, PageWrapper } from '@components/cms';
+import { BaseTable, ListPage } from '@components/cms';
+import OptionalPageWrapper from '@components/common/OptionalPageWrapper';
 import { orderNumber } from '@utils';
+import { applyCompanyListOverrides } from '@utils/companyContext';
 import { Button } from 'antd';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
@@ -22,7 +24,7 @@ const messageIntl = defineMessages({
     searchName: 'Tên tài liệu',
 });
 
-function ProjectDocumentListPage() {
+function ProjectDocumentListPage({ companyId, companyName, savePath }) {
     const translate = useTranslate();
     const intl = useIntl();
     const { data, mixinFuncs, queryFilter, loading, pagination, changePagination } = useListBase({
@@ -40,6 +42,7 @@ function ProjectDocumentListPage() {
                     };
                 }
             };
+            applyCompanyListOverrides(funcs, { companyId, companyName, savePath });
         },
     });
 
@@ -89,7 +92,7 @@ function ProjectDocumentListPage() {
         },
         mixinFuncs.renderStatusColumn({ width: '100px' }),
         mixinFuncs.renderActionColumn({ edit: true, delete: true }, { width: '120px', fixed: 'right' }),
-    ];
+    ].filter(Boolean);
 
     const searchFields = [
         {
@@ -98,7 +101,8 @@ function ProjectDocumentListPage() {
             type: FieldTypes.AUTOCOMPLETE,
             apiConfig: apiConfig.project.autocomplete,
             mappingOptions: (item) => ({ value: item.id, label: item.name }),
-            searchParams: (text) => ({ name: text }),
+            searchParams: (text) => ({ name: text, companyId }),
+            initialSearchParams: companyId ? { companyId } : undefined,
             submitOnChanged: true,
             useFetch: useFetch,
         },
@@ -106,10 +110,10 @@ function ProjectDocumentListPage() {
             key: 'name',
             placeholder: translate.formatMessage(messageIntl.searchName),
         },
-    ];
+    ].filter(Boolean);
 
     return (
-        <PageWrapper routes={[{ breadcrumbName: translate.formatMessage(messageIntl.objectName) }]}>
+        <OptionalPageWrapper embedded={!!companyId} routes={[{ breadcrumbName: translate.formatMessage(messageIntl.objectName) }]}>
             <ListPage
                 searchForm={mixinFuncs.renderSearchForm({ fields: searchFields, initialValues: queryFilter })}
                 actionBar={mixinFuncs.renderActionBar()}
@@ -124,7 +128,7 @@ function ProjectDocumentListPage() {
                     />
                 }
             />
-        </PageWrapper>
+        </OptionalPageWrapper>
     );
 }
 

@@ -5,9 +5,11 @@ import { FieldTypes } from '@constants/formConfig';
 import useFetch from '@hooks/useFetch';
 import useListBase from '@hooks/useListBase';
 import useTranslate from '@hooks/useTranslate';
-import { BaseTable, ListPage, PageWrapper } from '@components/cms';
+import { BaseTable, ListPage } from '@components/cms';
+import OptionalPageWrapper from '@components/common/OptionalPageWrapper';
 import SsoAvatar from '@components/common/SsoAvatar';
 import { orderNumber } from '@utils';
+import { applyCompanyListOverrides } from '@utils/companyContext';
 import { Space, Tag } from 'antd';
 import React from 'react';
 import { defineMessages, FormattedMessage } from 'react-intl';
@@ -21,7 +23,7 @@ const messageIntl = defineMessages({
     member: 'Thành viên',
 });
 
-function ProjectMemberListPage() {
+function ProjectMemberListPage({ companyId, companyName, savePath }) {
     const translate = useTranslate();
     const { data, mixinFuncs, queryFilter, loading, pagination, changePagination } = useListBase({
         apiConfig: apiConfig.projectMember,
@@ -38,6 +40,7 @@ function ProjectMemberListPage() {
                     };
                 }
             };
+            applyCompanyListOverrides(funcs, { companyId, companyName, savePath });
         },
     });
 
@@ -66,7 +69,7 @@ function ProjectMemberListPage() {
             dataIndex: ['jobProfile', 'jobPosition', 'name'],
             key: 'jobPosition',
         },
-        {
+        !companyId && {
             title: <FormattedMessage defaultMessage="Doanh nghiệp" />,
             dataIndex: ['jobProfile', 'company', 'name'],
             key: 'company',
@@ -90,7 +93,7 @@ function ProjectMemberListPage() {
         },
         mixinFuncs.renderStatusColumn({ width: '100px' }),
         mixinFuncs.renderActionColumn({ edit: true, delete: true }, { width: '120px', fixed: 'right' }),
-    ];
+    ].filter(Boolean);
 
     const searchFields = [
         {
@@ -99,7 +102,8 @@ function ProjectMemberListPage() {
             type: FieldTypes.AUTOCOMPLETE,
             apiConfig: apiConfig.project.autocomplete,
             mappingOptions: (item) => ({ value: item.id, label: item.name }),
-            searchParams: (text) => ({ name: text }),
+            searchParams: (text) => ({ name: text, companyId }),
+            initialSearchParams: companyId ? { companyId } : undefined,
             submitOnChanged: true,
             useFetch: useFetch,
         },
@@ -123,10 +127,10 @@ function ProjectMemberListPage() {
                 { value: false, label: translate.formatMessage(messageIntl.member) },
             ],
         },
-    ];
+    ].filter(Boolean);
 
     return (
-        <PageWrapper routes={[{ breadcrumbName: translate.formatMessage(messageIntl.objectName) }]}>
+        <OptionalPageWrapper embedded={!!companyId} routes={[{ breadcrumbName: translate.formatMessage(messageIntl.objectName) }]}>
             <ListPage
                 searchForm={mixinFuncs.renderSearchForm({ fields: searchFields, initialValues: queryFilter })}
                 actionBar={mixinFuncs.renderActionBar()}
@@ -141,7 +145,7 @@ function ProjectMemberListPage() {
                     />
                 }
             />
-        </PageWrapper>
+        </OptionalPageWrapper>
     );
 }
 

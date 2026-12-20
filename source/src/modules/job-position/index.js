@@ -5,8 +5,10 @@ import { statusOptions } from '@constants/masterData';
 import useFetch from '@hooks/useFetch';
 import useListBase from '@hooks/useListBase';
 import useTranslate from '@hooks/useTranslate';
-import { BaseTable, ListPage, PageWrapper } from '@components/cms';
+import { BaseTable, ListPage } from '@components/cms';
+import OptionalPageWrapper from '@components/common/OptionalPageWrapper';
 import { orderNumber } from '@utils';
+import { applyCompanyListOverrides } from '@utils/companyContext';
 import React from 'react';
 import { defineMessages } from 'react-intl';
 
@@ -21,7 +23,7 @@ const messageIntl = defineMessages({
     colCompany: 'Doanh nghiệp',
 });
 
-function JobPositionListPage() {
+function JobPositionListPage({ companyId, companyName, savePath }) {
     const translate = useTranslate();
     const statusValues = translate.formatKeys(statusOptions, ['label']);
     const { data, mixinFuncs, queryFilter, loading, pagination, changePagination } = useListBase({
@@ -39,6 +41,7 @@ function JobPositionListPage() {
                     };
                 }
             };
+            applyCompanyListOverrides(funcs, { companyId, companyName, savePath });
         },
     });
 
@@ -61,17 +64,17 @@ function JobPositionListPage() {
             dataIndex: ['jobGroup', 'name'],
             key: 'jobGroup',
         },
-        {
+        !companyId && {
             title: translate.formatMessage(messageIntl.colCompany),
             dataIndex: ['company', 'name'],
             key: 'company',
         },
         mixinFuncs.renderStatusColumn({ width: '100px' }),
         mixinFuncs.renderActionColumn({ edit: true, delete: true }, { width: '120px', fixed: 'right' }),
-    ];
+    ].filter(Boolean);
 
     const searchFields = [
-        {
+        !companyId && {
             key: 'companyId',
             placeholder: translate.formatMessage(messageIntl.searchCompany),
             type: FieldTypes.AUTOCOMPLETE,
@@ -88,7 +91,8 @@ function JobPositionListPage() {
             type: FieldTypes.AUTOCOMPLETE,
             apiConfig: apiConfig.jobGroup.autocomplete,
             mappingOptions: (item) => ({ value: item.id, label: item.name }),
-            searchParams: (text) => ({ keyword: text, companyId: queryFilter?.companyId }),
+            searchParams: (text) => ({ keyword: text, companyId: companyId || queryFilter?.companyId }),
+            initialSearchParams: companyId ? { companyId } : undefined,
             submitOnChanged: true,
             useFetch: useFetch,
         },
@@ -103,10 +107,10 @@ function JobPositionListPage() {
             type: FieldTypes.SELECT,
             options: statusValues,
         },
-    ];
+    ].filter(Boolean);
 
     return (
-        <PageWrapper routes={[{ breadcrumbName: translate.formatMessage(messageIntl.objectName) }]}>
+        <OptionalPageWrapper embedded={!!companyId} routes={[{ breadcrumbName: translate.formatMessage(messageIntl.objectName) }]}>
             <ListPage
                 searchForm={mixinFuncs.renderSearchForm({ fields: searchFields, initialValues: queryFilter })}
                 actionBar={mixinFuncs.renderActionBar()}
@@ -121,7 +125,7 @@ function JobPositionListPage() {
                     />
                 }
             />
-        </PageWrapper>
+        </OptionalPageWrapper>
     );
 }
 

@@ -11,7 +11,7 @@ import { FormattedMessage } from 'react-intl';
 const jobProfileLabel = (item) =>
     [item.account?.fullName || item.account?.username, item.jobPosition?.name].filter(Boolean).join(' - ');
 
-const ProjectMemberForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues, isEditing }) => {
+const ProjectMemberForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues, isEditing, fixedCompanyId }) => {
     const translate = useTranslate();
     const statusValues = translate.formatKeys(statusOptions, ['label']);
     const [jobProfileOptions, setJobProfileOptions] = useState([]);
@@ -19,7 +19,7 @@ const ProjectMemberForm = ({ formId, actions, dataDetail, onSubmit, setIsChanged
     // the project list carries the company of each project (the project auto-complete does not)
     const { data: projectOptions } = useFetch(apiConfig.project.getList, {
         immediate: true,
-        params: { page: 0, size: 1000 },
+        params: { page: 0, size: 1000, companyId: fixedCompanyId },
         mappingData: ({ data }) =>
             data.content.map((item) => ({ value: item.id, label: item.name, companyId: item.company?.id })),
     });

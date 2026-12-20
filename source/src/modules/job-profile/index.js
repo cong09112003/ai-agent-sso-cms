@@ -6,10 +6,12 @@ import { statusOptions } from '@constants/masterData';
 import useFetch from '@hooks/useFetch';
 import useListBase from '@hooks/useListBase';
 import useTranslate from '@hooks/useTranslate';
-import { BaseTable, ListPage, PageWrapper } from '@components/cms';
+import { BaseTable, ListPage } from '@components/cms';
+import OptionalPageWrapper from '@components/common/OptionalPageWrapper';
 import { MaskedValue } from '@components/common/form/MaskedNumberField';
 import SsoAvatar from '@components/common/SsoAvatar';
 import { orderNumber } from '@utils';
+import { applyCompanyListOverrides } from '@utils/companyContext';
 import { Space, Tag } from 'antd';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
@@ -31,7 +33,7 @@ const messageIntl = defineMessages({
     notPermanent: 'Không chính thức',
 });
 
-function JobProfileListPage() {
+function JobProfileListPage({ companyId, companyName, savePath }) {
     const translate = useTranslate();
     const statusValues = translate.formatKeys(statusOptions, ['label']);
     const { data, mixinFuncs, queryFilter, loading, pagination, changePagination } = useListBase({
@@ -49,6 +51,7 @@ function JobProfileListPage() {
                     };
                 }
             };
+            applyCompanyListOverrides(funcs, { companyId, companyName, savePath });
         },
     });
 
@@ -72,7 +75,7 @@ function JobProfileListPage() {
                 </Space>
             ),
         },
-        {
+        !companyId && {
             title: <FormattedMessage defaultMessage="Doanh nghiệp" />,
             dataIndex: ['company', 'name'],
             key: 'company',
@@ -112,7 +115,7 @@ function JobProfileListPage() {
         },
         mixinFuncs.renderStatusColumn({ width: '100px' }),
         mixinFuncs.renderActionColumn({ edit: true, delete: true }, { width: '120px', fixed: 'right' }),
-    ];
+    ].filter(Boolean);
 
     const searchFields = [
         {
@@ -125,7 +128,7 @@ function JobProfileListPage() {
             submitOnChanged: true,
             useFetch: useFetch,
         },
-        {
+        !companyId && {
             key: 'companyId',
             placeholder: translate.formatMessage(messageIntl.searchCompany),
             type: FieldTypes.AUTOCOMPLETE,
@@ -141,7 +144,8 @@ function JobProfileListPage() {
             type: FieldTypes.AUTOCOMPLETE,
             apiConfig: apiConfig.jobGroup.autocomplete,
             mappingOptions: (item) => ({ value: item.id, label: item.name }),
-            searchParams: (text) => ({ keyword: text, companyId: queryFilter?.companyId }),
+            searchParams: (text) => ({ keyword: text, companyId: companyId || queryFilter?.companyId }),
+            initialSearchParams: companyId ? { companyId } : undefined,
             submitOnChanged: true,
             useFetch: useFetch,
         },
@@ -153,9 +157,10 @@ function JobProfileListPage() {
             mappingOptions: (item) => ({ value: item.id, label: item.name }),
             searchParams: (text) => ({
                 keyword: text,
-                companyId: queryFilter?.companyId,
+                companyId: companyId || queryFilter?.companyId,
                 jobGroupId: queryFilter?.jobGroupId,
             }),
+            initialSearchParams: companyId ? { companyId } : undefined,
             submitOnChanged: true,
             useFetch: useFetch,
         },
@@ -176,10 +181,10 @@ function JobProfileListPage() {
             type: FieldTypes.SELECT,
             options: statusValues,
         },
-    ];
+    ].filter(Boolean);
 
     return (
-        <PageWrapper routes={[{ breadcrumbName: translate.formatMessage(messageIntl.objectName) }]}>
+        <OptionalPageWrapper embedded={!!companyId} routes={[{ breadcrumbName: translate.formatMessage(messageIntl.objectName) }]}>
             <ListPage
                 searchForm={mixinFuncs.renderSearchForm({ fields: searchFields, initialValues: queryFilter })}
                 actionBar={mixinFuncs.renderActionBar()}
@@ -194,7 +199,7 @@ function JobProfileListPage() {
                     />
                 }
             />
-        </PageWrapper>
+        </OptionalPageWrapper>
     );
 }
 
