@@ -13,7 +13,9 @@ import React, { useEffect, useState } from 'react';
 import { FormattedMessage } from 'react-intl';
 import { useLocation } from 'react-router-dom';
 import SettingsModal from '../../SettingModal';
-import { checkEmail, checkPhone } from '@utils';
+import { checkEmail } from '@utils';
+import PhoneNumberField from '@components/common/PhoneNumberField';
+import { normalizePhoneValues } from '@utils/phone';
 dayjs.extend(customParseFormat);
 
 const NewAccountAppForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues, categories, isEditing }) => {
@@ -82,7 +84,7 @@ const NewAccountAppForm = ({ formId, actions, dataDetail, onSubmit, setIsChanged
                 fullName: values.fullName,
                 password: values.password,
                 email: values.email,
-                phone: values.phone,
+                ...normalizePhoneValues(values),
                 avatarPath: avatarUrl, 
                 status: STATUS_ACTIVE,
             },
@@ -202,15 +204,7 @@ const NewAccountAppForm = ({ formId, actions, dataDetail, onSubmit, setIsChanged
                         </Col>
 
                         <Col span={12}>
-                            <TextField
-                                name="phone"
-                                label="Số điện thoại"
-                                rules={[
-                                    {
-                                        validator: checkPhone,
-                                    },
-                                ]}
-                            />
+                            <PhoneNumberField />
                         </Col>
                         <Col span={12}>
                             <SelectField

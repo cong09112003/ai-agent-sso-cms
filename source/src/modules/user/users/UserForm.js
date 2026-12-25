@@ -5,6 +5,8 @@ import useFetch from '@hooks/useFetch';
 import useTranslate from '@hooks/useTranslate';
 import { BaseForm, CropImageField, DatePickerField, TextField } from '@components/cms';
 import { formatDateString } from '@utils';
+import PhoneNumberField from '@components/common/PhoneNumberField';
+import { extractPhoneValues, normalizePhoneValues } from '@utils/phone';
 import { commonMessage } from '@locales/intl';
 import { Card, Col, Row } from 'antd';
 import dayjs from 'dayjs';
@@ -47,7 +49,7 @@ const UserForm = (props) => {
 
     const handleSubmit = (values) => {
         values.birthday = formatDateString(values?.birthday, DATE_FORMAT_VALUE) + ' 00:00:00';
-        return mixinFuncs.handleSubmit({ ...values, avatar: imageUrl });
+        return mixinFuncs.handleSubmit({ ...values, ...normalizePhoneValues(values), avatar: imageUrl });
     };
 
     const validateDate = (_, value) => {
@@ -59,7 +61,7 @@ const UserForm = (props) => {
     };
 
     useEffect(() => {
-        dataDetail.phone=dataDetail?.account?.phone;
+        Object.assign(dataDetail, extractPhoneValues(dataDetail?.account));
         dataDetail.fullName=dataDetail?.account?.fullName;
         dataDetail.email=dataDetail?.account?.email;
 
@@ -115,12 +117,7 @@ const UserForm = (props) => {
                         />
                     </Col>
                     <Col span={12}>
-                        <TextField
-                            label={translate.formatMessage(commonMessage.phone)}
-                            type="number"
-                            name="phone"
-                            required
-                        />
+                        <PhoneNumberField label={translate.formatMessage(commonMessage.phone)} required />
                     </Col>
                 </Row>
 

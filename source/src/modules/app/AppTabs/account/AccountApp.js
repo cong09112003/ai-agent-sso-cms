@@ -11,6 +11,7 @@ import { commonMessage } from '@locales/intl';
 import routes from '@routes';
 import { showErrorMessage, showSucsessMessage } from '@services/notifyService';
 import { getData } from '@utils';
+import { formatPhoneDisplay } from '@utils/phone';
 import { Button, Flex, Modal } from 'antd';
 import React from 'react';
 import { defineMessages, FormattedMessage } from 'react-intl';
@@ -199,6 +200,7 @@ function AccountAppListPage() {
             dataIndex: ['account', 'phone'],
             key: 'phone',
             width: 200,
+            render: (_, record) => formatPhoneDisplay(record?.account),
         },
         {
             title: <FormattedMessage defaultMessage="Email" />,
