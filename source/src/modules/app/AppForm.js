@@ -122,6 +122,27 @@ const AppForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues
                     )}
                     {isEditing && (
                         <Col span={12}>
+                            <Form.Item label={<FormattedMessage defaultMessage="Api key (đồng bộ)" />}>
+                                <Space.Compact style={{ width: '100%' }}>
+                                    <Input.Password disabled={true} value={dataDetail?.apiKey} />
+                                    <Button
+                                        aria-label="copy api key"
+                                        icon={<CopyOutlined />}
+                                        disabled={!dataDetail?.apiKey}
+                                        onClick={() => copyToClipboard(dataDetail?.apiKey)}
+                                        type="primary"
+                                        style={{
+                                            backgroundColor: '#ffffff',
+                                            borderColor: '#d9d9d9',
+                                            color: '#000000',
+                                        }}
+                                    />
+                                </Space.Compact>
+                            </Form.Item>
+                        </Col>
+                    )}
+                    {isEditing && (
+                        <Col span={12}>
                             <NumericField width={"100%"} min={0} required label={<FormattedMessage defaultMessage="Phiên bản" />} fieldName="version" />
                         </Col>
                     )}
