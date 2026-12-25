@@ -4,6 +4,8 @@ import useFetch from '@hooks/useFetch';
 import useSsoFileUrl from '@hooks/useSsoFileUrl';
 import useTranslate from '@hooks/useTranslate';
 import { CropImageField, TextField } from '@components/cms';
+import PhoneNumberField from '@components/common/PhoneNumberField';
+import { extractPhoneValues } from '@utils/phone';
 import { Card, Col, Form, Row } from 'antd';
 import React, { useEffect, useState } from 'react';
 import { defineMessages } from 'react-intl';
@@ -108,7 +110,7 @@ const ProfileForm = (props) => {
             username: dataDetail?.account?.username,
             email: dataDetail?.account?.email,
             fullName: dataDetail?.account?.fullName,
-            phone: dataDetail?.account?.phone,
+            ...extractPhoneValues(dataDetail?.account),
         });
         setImageUrl(dataDetail.account?.avatarPath);
         setLogoUrl(dataDetail.logoPath);
@@ -157,7 +159,7 @@ const ProfileForm = (props) => {
 
                 <TextField label={translate.formatMessage(messages.email)} disabled name={'email'} />
                 <TextField label={translate.formatMessage(messages.fullName)} disabled name={'fullName'} />
-                <TextField label={translate.formatMessage(messages.phoneNumber)} disabled name={'phone'} />
+                <PhoneNumberField label={translate.formatMessage(messages.phoneNumber)} disabled />
 
                 {/* <TextField
                     type="password"

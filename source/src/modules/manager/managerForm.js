@@ -5,6 +5,8 @@ import useFetch from '@hooks/useFetch';
 import useTranslate from '@hooks/useTranslate';
 import { showErrorMessage } from '@services/notifyService';
 import useSsoFileUrl from '@hooks/useSsoFileUrl';
+import PhoneNumberField from '@components/common/PhoneNumberField';
+import { extractPhoneValues, normalizePhoneValues } from '@utils/phone';
 import { BaseForm, BooleanField, CropImageField, SelectField, TextField } from '@components/cms';
 import { Card, Col, Form, Row } from 'antd';
 import dayjs from 'dayjs';
@@ -63,7 +65,7 @@ const ManagerForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormVa
         delete values.authennewpassword;
         values.kind = 1;
         values.avatarPath = avatarUrl;
-        return mixinFuncs.handleSubmit(values);
+        return mixinFuncs.handleSubmit({ ...values, ...normalizePhoneValues(values) });
     };
     useEffect(() => {
         if (!isEditing) {
@@ -78,6 +80,7 @@ const ManagerForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormVa
         form.setFieldsValue({
             ...dataDetail,
             groupId: dataDetail?.group?.id,
+            ...extractPhoneValues(dataDetail),
         });
         setAvatarUrl(dataDetail?.avatarPath);
     }, [dataDetail]);
@@ -87,15 +90,6 @@ const ManagerForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormVa
             const emailRegex = /^[A-Za-z0-9.]{1,64}@[A-Za-z0-9.]{1,255}\.[A-Za-z]{2,}$/;
             if (!emailRegex.test(value)) {
                 return Promise.reject('Email không hợp lệ, vui lòng nhập lại');
-            }
-        }
-        return Promise.resolve();
-    };
-    const checkPhone = (_, value) => {
-        if (value) {
-            const phoneRegex = /^0[0-9]{9}$/;
-            if (!phoneRegex.test(value)) {
-                return Promise.reject('Số điện thoại không hợp lệ, vui lòng nhập lại');
             }
         }
         return Promise.resolve();
@@ -207,21 +201,7 @@ const ManagerForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormVa
                     </Col>
 
                     <Col span={12}>
-                        <TextField
-                            name="phone"
-                            label={
-                                <FormattedMessage
-                                    defaultMessage="Số điện thoại"
-                                    description=""
-                                    id="source.src.modules.manager.managerForm.phone"
-                                />
-                            }
-                            rules={[
-                                {
-                                    validator: checkPhone,
-                                },
-                            ]}
-                        />
+                        <PhoneNumberField />
                     </Col>
                     <Col span={12}>
                         <SelectField

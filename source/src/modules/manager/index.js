@@ -16,6 +16,7 @@ import { defineMessages, FormattedMessage } from 'react-intl';
 import { useNavigate } from 'react-router-dom';
 import styles from '../app/index.module.scss';
 import { getData } from '@utils';
+import { formatPhoneDisplay } from '@utils/phone';
 import SsoAvatar from '@components/common/SsoAvatar';
 const messageIntl = defineMessages({
     objectName: 'Quản trị viên',
@@ -145,8 +146,9 @@ function ManagerListPage() {
         {
             title: <FormattedMessage defaultMessage="Số điện thoại" />,
             dataIndex: 'phone',
-            width: 140,
+            width: 160,
             key: 'phone',
+            render: (_, record) => formatPhoneDisplay(record),
         },
         {
             title: <FormattedMessage defaultMessage="Email" />,
