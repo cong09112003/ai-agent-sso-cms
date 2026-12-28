@@ -10,6 +10,9 @@ import LanguageProvider from '@locales/LanguageProvider';
 import ThemeProvider from '@components/common/ThemeProvider';
 
 import '@assets/scss/index.scss';
+import { initWebView } from '@utils/webView';
+
+initWebView();
 
 const container = document.getElementById('root');
 const root = createRoot(container);

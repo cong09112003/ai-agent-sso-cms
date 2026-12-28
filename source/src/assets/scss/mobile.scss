@@ -1,0 +1,166 @@
+// Phone and WebView overrides. Everything here is scoped to < 768px or html.is-webview,
+// except the safe-area insets, which resolve to 0 (no visual change) on screens without a notch.
+
+// Safe areas (needs viewport-fit=cover in public/index.html)
+#root .ant-layout-header {
+    height: calc(64px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px) !important;
+}
+
+#app-content {
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@mixin touchInputs {
+    // below 16px iOS zooms the page when an input gets focus
+    .ant-input,
+    .ant-input-number-input,
+    .ant-select-selector,
+    .ant-select-selection-search-input,
+    .ant-picker-input > input,
+    .ql-editor,
+    textarea {
+        font-size: 16px !important;
+    }
+}
+
+html.is-webview {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: hidden;
+
+    body {
+        overflow-x: hidden;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    #app-content {
+        height: calc(100vh - 64px - env(safe-area-inset-top, 0px));
+        height: calc(100dvh - 64px - env(safe-area-inset-top, 0px));
+    }
+
+    .ant-message,
+    .ant-notification {
+        margin-top: env(safe-area-inset-top, 0px);
+    }
+
+    @include touchInputs;
+}
+
+@include mobile {
+    @include touchInputs;
+
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    #app-content {
+        // dvh follows the collapsing browser toolbar; vh is the fallback
+        height: calc(100vh - 64px - env(safe-area-inset-top, 0px));
+        height: calc(100dvh - 64px - env(safe-area-inset-top, 0px));
+        overflow-x: hidden;
+    }
+
+    // drawer that holds the side menu
+    .cms-nav-drawer {
+        .ant-drawer-body {
+            padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+        }
+
+        .app-sider {
+            min-height: 100%;
+        }
+    }
+
+    .cms-header-username {
+        display: none;
+    }
+
+    .ant-breadcrumb {
+        font-size: 13px;
+
+        ol {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+    }
+
+    // flex and grid children must be allowed to shrink, so tabs and tables scroll instead of widening the page
+    .ant-layout,
+    .ant-tabs,
+    .ant-tabs-content-holder,
+    .ant-table-wrapper {
+        min-width: 0;
+    }
+
+    .ant-card .ant-card-body {
+        padding: 12px;
+    }
+
+    .ant-table-wrapper .ant-table-content {
+        overflow-x: auto;
+    }
+
+    // list toolbar: search fields on top, action buttons below
+    .cms-list-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+
+        .ant-row {
+            row-gap: 8px;
+        }
+    }
+
+    // forms and modals: one field per line, label above the input
+    .ant-form .ant-row,
+    .ant-modal .ant-row {
+        @for $span from 1 through 23 {
+            > .ant-col-#{$span} {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+        }
+    }
+
+    .ant-form-horizontal .ant-form-item-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    // some forms set a fixed pixel width inline
+    .ant-form,
+    .ant-card,
+    .ant-modal-body [style*='width'] {
+        max-width: 100% !important;
+    }
+
+    .footer-card-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+
+        button + button,
+        a + button {
+            margin-left: 0;
+        }
+    }
+
+    .ant-modal-root .ant-modal {
+        width: calc(100vw - 16px) !important;
+        max-width: calc(100vw - 16px) !important;
+        margin: calc(8px + env(safe-area-inset-top, 0px)) auto 8px;
+        top: 0;
+        padding-bottom: 0;
+    }
+
+    .ant-modal-root .ant-modal-body {
+        max-height: calc(100vh - 140px);
+        max-height: calc(100dvh - 140px);
+        overflow-y: auto;
+    }
+}

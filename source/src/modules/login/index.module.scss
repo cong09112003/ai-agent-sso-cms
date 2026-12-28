@@ -58,3 +58,14 @@
         border-radius: 16%;
     }
 }
+
+@include mobile {
+    .login-page {
+        padding: 72px 12px 24px;
+
+        .login-form {
+            width: 100%;
+            max-width: 360px;
+        }
+    }
+}
