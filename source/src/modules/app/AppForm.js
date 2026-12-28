@@ -1,23 +1,40 @@
 import { CopyOutlined, DeleteOutlined, PlusOutlined } from '@ant-design/icons';
-import { AutoCompleteField, BaseForm, BooleanField, NumericField, TextField } from '@components/cms';
+import {
+    AutoCompleteField,
+    BaseForm,
+    BooleanField,
+    CropImageField,
+    NumericField,
+    TextField,
+} from '@components/cms';
 
 import apiConfig from '@constants/apiConfig';
 import { statusOptions } from '@constants/masterData';
 import useBasicForm from '@hooks/useBasicForm';
 import useFetch from '@hooks/useFetch';
+import useSsoFileUrl from '@hooks/useSsoFileUrl';
 import useTranslate from '@hooks/useTranslate';
 import { copyToClipboard } from '@utils';
+import { showApiError } from '@utils/apiError';
 import { Button, Card, Col, Form, Input, Row, Space } from 'antd';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 import React, { useEffect, useState } from 'react';
-import { FormattedMessage } from 'react-intl';
+import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 import SettingsModal from './SettingModal';
 import { AppConstants } from '@constants';
 dayjs.extend(customParseFormat);
 
+const messages = defineMessages({
+    uploadFailed: 'Tải ảnh lên thất bại',
+});
+
 const AppForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues, categories, isEditing }) => {
     const translate = useTranslate();
+    const intl = useIntl();
+    const { execute: executeUpFile } = useFetch(apiConfig.file.ssoUpload);
+    const [logoPath, setLogoPath] = useState(null);
+    const logoSrc = useSsoFileUrl(logoPath);
     const [arraySetting, setArraySetting] = useState([]);
     const statusValues = translate.formatKeys(statusOptions, ['label']);
     const { form, mixinFuncs, onValuesChange } = useBasicForm({
@@ -39,12 +56,31 @@ const AppForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues
         };
         copyToClipboard(JSON.stringify(textCopy, null, 2));
     };
+    const uploadLogo = (file, onSuccess, onError) => {
+        executeUpFile({
+            data: {
+                type: 'AVATAR',
+                file: file,
+            },
+            onCompleted: (response) => {
+                onSuccess();
+                setLogoPath(response.data?.filePath);
+                setIsChangedFormValues(true);
+            },
+            onError: (error) => {
+                onError();
+                showApiError(error, intl, translate.formatMessage(messages.uploadFailed));
+            },
+        });
+    };
+
     const handleSubmit = (values) => {
         const settings = convertArrayToJson(arraySetting);
         const jsonString = JSON.stringify(settings);
         const finalValues = {
             ...values,
             settings: jsonString,
+            logoPath: logoPath || undefined,
         };
         return mixinFuncs.handleSubmit(finalValues);
     };
@@ -66,6 +102,11 @@ const AppForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues
         });
     }, [dataDetail]);
 
+    // Keyed on the value: in create mode dataDetail is a new {} on every render and would drop the upload.
+    useEffect(() => {
+        setLogoPath(dataDetail?.logoPath);
+    }, [dataDetail?.logoPath]);
+
     useEffect(() => {
         if (!isEditing) {
             form.setFieldsValue({
@@ -79,6 +120,16 @@ const AppForm = ({ formId, actions, dataDetail, onSubmit, setIsChangedFormValues
         <BaseForm id={formId} onFinish={handleSubmit} form={form} onValuesChange={onValuesChange}>
             <Card className="card-form" bordered={false}>
                 <Row gutter={12}>
+                    <Col span={24}>
+                        <CropImageField
+                            label={<FormattedMessage defaultMessage="Logo" />}
+                            name="logoPath"
+                            imageUrl={logoSrc}
+                            accept="image/*"
+                            aspect={1 / 1}
+                            uploadFile={uploadLogo}
+                        />
+                    </Col>
                     <Col span={12}>
                         <TextField
                             required

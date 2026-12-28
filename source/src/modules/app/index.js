@@ -1,4 +1,5 @@
 import {
+    AppstoreOutlined,
     CloseOutlined,
     CopyOutlined,
     DeleteOutlined,
@@ -15,6 +16,7 @@ import useListBase from '@hooks/useListBase';
 import useNotification from '@hooks/useNotification';
 import useTranslate from '@hooks/useTranslate';
 import { BaseForm, BaseTable, BaseTooltip, ListPage, PageWrapper, TextField } from '@components/cms';
+import SsoAvatar from '@components/common/SsoAvatar';
 import { commonMessage } from '@locales/intl';
 import routes from '@routes';
 import { showErrorMessage, showSucsessMessage } from '@services/notifyService';
@@ -397,6 +399,15 @@ const AppListPage = () => {
                 return orderNumber(pagination, index);
             },
             width: 50,
+        },
+        {
+            title: <FormattedMessage defaultMessage="Logo" />,
+            dataIndex: 'logoPath',
+            align: 'center',
+            width: 100,
+            render: (logoPath) => (
+                <SsoAvatar size="large" shape="square" icon={<AppstoreOutlined />} filePath={logoPath} />
+            ),
         },
         {
             title: (
