@@ -19,3 +19,15 @@
 .pageWrapper .pageContent {
   padding: 0 8px 8px 8px;
 }
+
+@media screen and (max-width: 767.98px) {
+  .pageWrapper .pageHeader {
+    padding: 8px 12px;
+  }
+  .pageWrapper .pageHeader.hasTab {
+    padding-bottom: 0;
+  }
+  .pageWrapper .pageContent {
+    padding: 0 4px 4px 4px;
+  }
+}

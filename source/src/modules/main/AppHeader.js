@@ -69,7 +69,7 @@ const AppHeader = ({ collapsed, onCollapse }) => {
                                     icon={<UserOutlined />}
                                     src={avatarSrc}
                                 />
-                                {profile?.account?.fullName}
+                                <span className="cms-header-username">{profile?.account?.fullName}</span>
                                 <DownOutlined />
                             </Space>
                         ),

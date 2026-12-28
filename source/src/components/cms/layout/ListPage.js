@@ -10,7 +10,7 @@ function ListPage({ searchForm, actionBar, baseTable, loading = false, children,
             <Spin spinning={loading}>
                 <div className={classNames(styles.baseListPageList, baseListPageListClassName)}>
                     <div className={styles.title}>{title}</div>
-                    <Flex className={actionBarWrapperClassName} justify="space-between" align="flex-start">
+                    <Flex className={classNames('cms-list-toolbar', actionBarWrapperClassName)} justify="space-between" align="flex-start">
                         {searchForm && <div className={styles.searchForm}>{searchForm}</div>}
                         <div className={classNames(props?.actionBarClassName)}>{actionBar}</div>
                     </Flex>
